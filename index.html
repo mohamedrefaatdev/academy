@@ -974,6 +974,25 @@
      anonKey  = anon public key من نفس الصفحة
      لو سيبتهم فاضيين، الموقع هيشتغل على جهاز الزائر زي النسخة التجريبية.
      ===================================================================== -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+/* Confirmation email: same EmailJS account and SMTP service as خدمتك, its own template. */
+const ACADEMY_MAIL = { service: 'service_4h1i8lc', template: 'template_p8diic2', publicKey: 'x1SIixrXLey6NaQaI', site: 'أكاديمية كورسات' };
+const sendConfirmation = (rec) => {
+    try {
+        if (!window.emailjs || !rec.email)
+            return;
+        void window.emailjs.send(ACADEMY_MAIL.service, ACADEMY_MAIL.template, {
+            to_email: rec.email,
+            email: rec.email,
+            name: rec.name,
+            course: rec.courseLabel || rec.course,
+            site: ACADEMY_MAIL.site,
+        }, { publicKey: ACADEMY_MAIL.publicKey }).catch(() => { /* the registration already saved; the email is best effort */ });
+    }
+    catch (err) { /* never block the registration */ }
+};
+</script>
 <script>
 /* Demo copy: no server. Registrations stay in the visitor's browser. */
 window.REFAAT_SUPABASE = { url: "https://cpasqrrvjropaacymjip.supabase.co", anonKey: "sb_publishable_REUf_ho_tTvDEtYdukOPjg_V_OLuMf8" };
@@ -1355,6 +1374,7 @@ function initSite(root) {
                 status.textContent = '';
             try {
                 await sbRpc('academy_register', { p_name: record.name, p_phone: record.phone, p_email: record.email, p_course: courseShort, p_password: passInput ? passInput.value : '' });
+                sendConfirmation(record);
             }
             catch (err) {
                 sending = false;
