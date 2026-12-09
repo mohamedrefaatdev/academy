@@ -773,6 +773,11 @@
               <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="name@example.com" aria-describedby="e-email" dir="ltr" required>
               <p class="field-error" id="e-email">اكتب بريد إلكتروني صحيح، مثال: name@example.com.</p>
             </div>
+            <div class="field" id="field-pass" data-field="pass">
+              <label for="f-pass">كلمة السر <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-pass" name="pass" type="password" autocomplete="new-password" minlength="6" maxlength="60" placeholder="6 حروف أو أرقام على الأقل" aria-describedby="e-pass" dir="ltr" required>
+              <p class="field-error" id="e-pass">اختار كلمة سر 6 حروف أو أرقام على الأقل، وهتستخدمها للدخول بعد كده.</p>
+            </div>
             <div class="field" data-field="course">
               <label for="f-course">اختر الكورس <span class="req" aria-hidden="true">*</span></label>
               <select id="f-course" name="course" aria-describedby="e-course" class="is-placeholder" required>
@@ -899,14 +904,33 @@
     <button class="entry-close" type="button" id="entry-close" aria-label="إغلاق">&times;</button>
     <h3 id="entry-title">دخول</h3>
     <div class="entry-choices" id="entry-choices">
-      <button class="btn btn-primary btn-block" type="button" id="entry-customer">أنا عميل</button>
+      <button class="btn btn-primary btn-block" type="button" id="entry-login">عندي حساب — دخول</button>
+      <button class="btn btn-ghost btn-block" type="button" id="entry-customer">أنا عميل جديد — سجل الآن</button>
       <button class="btn btn-ghost btn-block" type="button" id="entry-admin">أنا أدمن</button>
     </div>
     <form class="entry-admin" id="admin-form" novalidate hidden>
-      <p class="form-foot" role="note">نسخة ديمو: لوحة الإدارة بتفتح من غير كلمة سر، والبيانات بتتقرأ من المتصفح ده بس.</p>
+      <p class="form-foot" role="note" id="admin-demo-note">نسخة ديمو: لوحة الإدارة بتفتح من غير كلمة سر، والبيانات بتتقرأ من المتصفح ده بس.</p>
+      <div class="field" id="admin-pass-field" hidden>
+        <label for="f-admin-pass">كلمة سر الأدمن</label>
+        <input id="f-admin-pass" name="admin_pass" type="password" autocomplete="current-password" dir="ltr">
+      </div>
       <button class="btn btn-primary btn-block form-submit" type="submit" id="admin-submit">افتح لوحة الإدارة (ديمو)</button>
       <p class="form-foot" id="admin-status" role="status" aria-live="polite"></p>
       <button class="entry-back" type="button" id="entry-back">رجوع</button>
+    </form>
+    <form class="entry-admin" id="login-form" novalidate hidden>
+      <p class="form-foot" role="note">دخول المتدربين: نفس رقم الموبايل وكلمة السر اللي سجلت بيهم.</p>
+      <div class="field">
+        <label for="f-login-phone">رقم الموبايل</label>
+        <input id="f-login-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx">
+      </div>
+      <div class="field">
+        <label for="f-login-pass">كلمة السر</label>
+        <input id="f-login-pass" name="pass" type="password" autocomplete="current-password" dir="ltr">
+      </div>
+      <button class="btn btn-primary btn-block form-submit" type="submit" id="login-submit">دخول</button>
+      <p class="form-foot" id="login-status" role="status" aria-live="polite"></p>
+      <button class="entry-back" type="button" id="login-back">رجوع</button>
     </form>
   </div>
 </div>
@@ -1056,8 +1080,14 @@ function initSite(root) {
             headers: sbHeaders(),
             body: JSON.stringify(args),
         });
-        if (!res.ok)
-            throw new Error(fn + ' ' + res.status);
+        if (!res.ok) {
+            let detail = '';
+            try {
+                detail = await res.text();
+            }
+            catch (err) { /* no body to read */ }
+            throw new Error(fn + ' ' + res.status + ' ' + detail);
+        }
         return res.json();
     };
     const sbInsert = async (payload) => {
@@ -1137,6 +1167,7 @@ function initSite(root) {
     const phoneInput = q('#f-phone');
     const emailInput = q('#f-email');
     const courseSelect = q('#f-course');
+    const passInput = q('#f-pass');
     const digits = (value) => value.replace(/[\s\-().]/g, '');
     const normalisePhone = (value) => {
         let v = digits(value);
@@ -1165,6 +1196,14 @@ function initSite(root) {
         { key: 'email', input: emailInput, valid: isEmail },
         { key: 'course', input: courseSelect, valid: (v) => v !== '' },
     ];
+    if (remote) {
+        checks.push({ key: 'pass', input: passInput, valid: (v) => String(v || '').length >= 6 && String(v || '').length <= 60 });
+    }
+    else {
+        const passWrap = q('#field-pass');
+        if (passWrap)
+            passWrap.hidden = true;
+    }
     const wrapperOf = (input) => (input ? input.closest('.field') : null);
     const mark = (input, bad) => {
         const wrap = wrapperOf(input);
@@ -1315,7 +1354,7 @@ function initSite(root) {
             if (status)
                 status.textContent = '';
             try {
-                await sbInsert({ id: newId, name: record.name, phone: record.phone, email: record.email, course: courseShort, status: 'جديد' });
+                await sbRpc('academy_register', { p_name: record.name, p_phone: record.phone, p_email: record.email, p_course: courseShort, p_password: passInput ? passInput.value : '' });
             }
             catch (err) {
                 sending = false;
@@ -1324,7 +1363,9 @@ function initSite(root) {
                     submitButton.textContent = label;
                 }
                 if (status)
-                    status.textContent = 'مقدرناش نوصل للسيرفر، والتسجيل ما اتحفظش. اتأكد من النت وجرّب تاني.';
+                    status.textContent = String((err && err.message) || '').indexOf('phone_taken') >= 0
+                        ? 'الرقم ده متسجل عندنا بالفعل. جرّب تدخل بيه من «عندي حساب»، أو سجل برقم تاني.'
+                        : 'مقدرناش نوصل للسيرفر، والتسجيل ما اتحفظش. اتأكد من النت وجرّب تاني.';
                 return;
             }
             sending = false;
@@ -1571,6 +1612,15 @@ function initSite(root) {
         }
         if (adminSource)
             adminSource.textContent = 'مصدر البيانات: السيرفر';
+        const demoNote = q('#admin-demo-note');
+        if (demoNote)
+            demoNote.hidden = true;
+        const passField = q('#admin-pass-field');
+        if (passField)
+            passField.hidden = false;
+        const adminSubmit = q('#admin-submit');
+        if (adminSubmit)
+            adminSubmit.textContent = 'دخول لوحة الإدارة';
     }
     else if (adminSource) {
         adminSource.textContent = persistent ? 'مصدر البيانات: المتصفح على الجهاز ده' : 'مصدر البيانات: الصفحة دي بس (المتصفح بيمنع الحفظ هنا)';
@@ -1580,6 +1630,10 @@ function initSite(root) {
     const entryModal = q('#entry-modal');
     const entryChoices = q('#entry-choices');
     const entryAdminForm = q('#admin-form');
+    const entryLoginForm = q('#login-form');
+    const loginPhone = q('#f-login-phone');
+    const loginPass = q('#f-login-pass');
+    const loginStatus = q('#login-status');
     const openEntry = () => {
         if (!entryModal)
             return;
@@ -1589,6 +1643,8 @@ function initSite(root) {
             entryChoices.hidden = false;
         if (entryAdminForm)
             entryAdminForm.hidden = true;
+        if (entryLoginForm)
+            entryLoginForm.hidden = true;
         if (adminPass) {
             adminPass.value = '';
             mark(adminPass, false);
@@ -1626,6 +1682,100 @@ function initSite(root) {
         if (adminPass)
             adminPass.focus({ preventScroll: true });
     });
+    const doLogin = () => {
+        const phone = normalisePhone(loginPhone ? loginPhone.value.trim() : '');
+        const pass = loginPass ? loginPass.value : '';
+        const say = (text) => { if (loginStatus)
+            loginStatus.textContent = text; };
+        if (!isPhone(phone)) {
+            say('اكتب رقم موبايل مصري صحيح، مثال: 01501765575.');
+            if (loginPhone)
+                loginPhone.focus({ preventScroll: true });
+            return;
+        }
+        if (pass.length < 6) {
+            say('اكتب كلمة السر (6 حروف أو أرقام على الأقل).');
+            if (loginPass)
+                loginPass.focus({ preventScroll: true });
+            return;
+        }
+        if (!remote) {
+            say('الدخول بالحساب محتاج السيرفر، والنسخة دي من غير سيرفر.');
+            return;
+        }
+        const button = q('#login-submit');
+        if (button) {
+            button.disabled = true;
+            button.textContent = 'بيدخل…';
+        }
+        say('');
+        void (async () => {
+            try {
+                const res = await sbRpc('academy_login', { p_phone: phone, p_password: pass });
+                const user = res && res.ok ? res.user : null;
+                if (!user) {
+                    say('الرقم أو كلمة السر مش مظبوطين.');
+                    if (loginPass)
+                        loginPass.focus({ preventScroll: true });
+                    return;
+                }
+                const label = String(user.course || '');
+                const code = Object.keys(COURSES).filter((key) => COURSES[key] === label)[0] || label;
+                const record = {
+                    id: String(user.id || ''),
+                    name: String(user.name || ''),
+                    phone: String(user.phone || ''),
+                    email: String(user.email || ''),
+                    course: code,
+                    courseLabel: COURSES[code] || label,
+                    status: 'new',
+                    ts: new Date().toISOString(),
+                };
+                saveSession(record);
+                closeEntry();
+                showAccount(record);
+                const box = q('#reg-success');
+                if (box)
+                    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            catch (err) {
+                say('مش قادرين نوصل للسيرفر. اتأكد من النت وجرّب تاني.');
+            }
+            finally {
+                if (button) {
+                    button.disabled = false;
+                    button.textContent = 'دخول';
+                }
+            }
+        })();
+    };
+    on(q('#entry-login'), 'click', () => {
+        if (entryChoices)
+            entryChoices.hidden = true;
+        if (entryAdminForm)
+            entryAdminForm.hidden = true;
+        if (entryLoginForm)
+            entryLoginForm.hidden = false;
+        if (loginStatus)
+            loginStatus.textContent = '';
+        if (loginPhone)
+            loginPhone.focus({ preventScroll: true });
+    });
+    on(q('#login-back'), 'click', (ev) => {
+        ev.preventDefault();
+        if (entryLoginForm)
+            entryLoginForm.hidden = true;
+        if (entryChoices)
+            entryChoices.hidden = false;
+        if (loginPhone)
+            loginPhone.value = '';
+        if (loginPass)
+            loginPass.value = '';
+        if (loginStatus)
+            loginStatus.textContent = '';
+    });
+    on(q('#login-form'), 'submit', (ev) => { ev.preventDefault(); doLogin(); });
+    on(q('#login-submit'), 'click', (ev) => { ev.preventDefault(); doLogin(); });
     on(q('#entry-back'), 'click', (ev) => {
         ev.preventDefault();
         if (entryAdminForm)
