@@ -443,7 +443,7 @@
       <a href="#reviews">آراء المتدربين</a>
       <a href="#faq">الأسئلة الشائعة</a>
       <a href="#register">التسجيل</a>
-      <a class="btn btn-primary" href="#register">سجّل الآن</a>
+      <a class="btn btn-primary" data-signup href="#register">سجّل الآن</a>
     </nav>
   </div>
 </header>
@@ -458,7 +458,7 @@
         <p class="hero-lead">في أكاديمية رفعت بتتعلم بالمشروع مش بالمحاضرة: كل كورس مبني على تطبيق عملي ومتابعة من مدرب متخصص. مجموعات صغيرة، ووقت كافي إنك تسأل وتشتغل بإيدك.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#courses">اكتشف الكورسات</a>
-          <a class="btn btn-ghost" href="#register">سجّل الآن</a>
+          <a class="btn btn-ghost" data-signup href="#register">سجّل الآن</a>
         </div>
         <div class="hero-meta">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg> 3 كورسات عملية</span>
@@ -1228,6 +1228,7 @@ function initSite(root) {
             loginBtn.hidden = signedIn;
         if (signup)
             signup.hidden = signedIn;
+        qa('[data-signup]').forEach((el) => { el.hidden = signedIn; });
     };
     const showAccount = (record) => {
         if (!form || !success || !record)
