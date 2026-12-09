@@ -333,7 +333,13 @@
 .site .pay-btn{margin-bottom:10px}
 .site .pay-handle{font-size:13.5px;color:var(--muted);margin-bottom:6px}
 .site .pay-handle strong{color:var(--navy);font-weight:700;letter-spacing:.3px;unicode-bidi:embed}
-.site .pay-note{font-size:12.5px;line-height:1.7;color:#7a5323}
+.site .pay-note{font-size:11.5px;line-height:1.7;color:var(--muted);opacity:.85}
+.site .pay-qr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0 8px;padding:12px;background:#fff;border:1px solid #e6e6e6;border-radius:14px}
+.site .pay-qr img{display:block;width:150px;height:150px}
+.site .pay-qr span{font-size:11.5px;color:var(--muted)}
+.site .pay-handle-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #e6e6e6;border-radius:12px;padding:8px 10px;margin-bottom:8px}
+.site .pay-handle-row strong{direction:ltr;unicode-bidi:embed;color:var(--navy);letter-spacing:.3px}
+.site .pay-copy{border:1px solid #e6e6e6;background:#f7f7f7;border-radius:9px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer;color:var(--navy)}
 .site .admin-source{margin-top:8px;font-size:12.5px;font-weight:600;color:var(--muted)}
 .site #admin-status{color:#c03434;font-weight:700}
 .site .admin-login{max-width:420px}
@@ -561,9 +567,17 @@
         <h3 class="pay-head">دفع الكورس</h3>
         <p class="pay-line"><span id="pay-course">الكورس</span><strong id="pay-amount"></strong></p>
         <a class="btn btn-primary btn-block pay-btn" id="pay-link" href="#" target="_blank" rel="noopener" hidden>ادفع بـ InstaPay</a>
-        <p class="pay-handle" id="pay-handle-row" hidden>أو حوّل على <strong id="pay-handle" dir="ltr">demo@example.com</strong></p>
-        <p class="pay-note" id="pay-demo-note">الدفع مش مفعّل في الديمو. في النسخة الحقيقية بيتدفع هنا: InstaPay أو في المركز قبل بداية الكورس.</p>
-        <a class="btn btn-ghost btn-block" id="pay-wa" href="https://wa.me/201501765575" target="_blank" rel="noopener">كلّمنا على واتساب بخصوص الدفع</a>
+        <div class="pay-handle-row">
+          <span>حوّل على حساب إنستاباي</span>
+          <strong id="pay-handle" dir="ltr">mrefaat837@instapay</strong>
+          <button class="pay-copy" type="button" id="pay-copy">نسخ</button>
+        </div>
+        <div class="pay-qr">
+          <img id="pay-qr" alt="كود QR لحساب إنستاباي mrefaat837@instapay" width="150" height="150">
+          <span>امسح الكود من تطبيق إنستاباي</span>
+        </div>
+        <p class="pay-note">حوّل المبلغ بالظبط، واكتب اسم الكورس واسمك في خانة الملاحظات، وبعدها ابعتلنا صورة التحويل من «حسابي».</p>
+        <p class="pay-note" id="pay-demo-note">موقع تجريبي — التحويل مش بيتأكد تلقائيًا.</p>
         <button class="btn btn-ghost btn-block" type="button" id="pay-close">اقفل</button>
       </div>
     </div>
@@ -726,7 +740,7 @@
         </div>
         <div class="faq-item">
           <h3><button class="faq-btn" type="button" id="faq-b4" aria-expanded="false" aria-controls="faq-p4"><span>الدفع إزاي؟</span><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
-          <div class="faq-panel" id="faq-p4" role="region" aria-labelledby="faq-b4"><div><p class="faq-a">في النسخة الحقيقية الدفع بيتم بـ InstaPay أو في المركز قبل بداية الكورس، والحجز بيتأكد أول ما نشوف التحويل. في الديمو اللي هنا مفيش دفع حقيقي خالص: التسجيل بيتحفظ في متصفحك بس، ومفيش فلوس بتتحوّل لأي حد<span class="faq-demo">وضع ديمو</span>.</p></div></div>
+          <div class="faq-panel" id="faq-p4" role="region" aria-labelledby="faq-b4"><div><p class="faq-a">الدفع بـ إنستاباي على الحساب اللي ظاهر في خطوات الدفع، والحجز بيتأكد أول ما نشوف التحويل. في الديمو اللي هنا مفيش دفع حقيقي خالص: التسجيل بيتحفظ في متصفحك بس، ومفيش فلوس بتتحوّل لأي حد<span class="faq-demo">وضع ديمو</span>.</p></div></div>
         </div>
         <div class="faq-item">
           <h3><button class="faq-btn" type="button" id="faq-b5" aria-expanded="false" aria-controls="faq-p5"><span>إزاي أحجز مكاني؟</span><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></h3>
@@ -1011,7 +1025,8 @@ function initSite(root) {
     const COURSES = { web: 'تطوير الويب', design: 'تصميم الجرافيك', english: 'المحادثة الإنجليزية' };
     /* ---- الدفع: غيّر السطرين دول بس. لو مسحت PAY_LINK، بلوك الدفع بيختفي من الصفحة. ---- */
     const PAY_LINK = '';
-    const PAY_HANDLE = 'demo@example.com';
+    const PAY_HANDLE = 'mrefaat837@instapay';
+    const PAY_QR = 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4KPHN2ZyB3aWR0aD0iMjltbSIgaGVpZ2h0PSIyOW1tIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAyOSAyOSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMiwySDNWM0gyek0zLDJINFYzSDN6TTQsMkg1VjNINHpNNSwySDZWM0g1ek02LDJIN1YzSDZ6TTcsMkg4VjNIN3pNOCwySDlWM0g4ek0xMCwySDExVjNIMTB6TTExLDJIMTJWM0gxMXpNMTIsMkgxM1YzSDEyek0xMywySDE0VjNIMTN6TTE0LDJIMTVWM0gxNHpNMTUsMkgxNlYzSDE1ek0xNiwySDE3VjNIMTZ6TTE3LDJIMThWM0gxN3pNMTgsMkgxOVYzSDE4ek0yMCwySDIxVjNIMjB6TTIxLDJIMjJWM0gyMXpNMjIsMkgyM1YzSDIyek0yMywySDI0VjNIMjN6TTI0LDJIMjVWM0gyNHpNMjUsMkgyNlYzSDI1ek0yNiwySDI3VjNIMjZ6TTIsM0gzVjRIMnpNOCwzSDlWNEg4ek0xMywzSDE0VjRIMTN6TTE1LDNIMTZWNEgxNXpNMTYsM0gxN1Y0SDE2ek0yMCwzSDIxVjRIMjB6TTI2LDNIMjdWNEgyNnpNMiw0SDNWNUgyek00LDRINVY1SDR6TTUsNEg2VjVINXpNNiw0SDdWNUg2ek04LDRIOVY1SDh6TTExLDRIMTJWNUgxMXpNMTQsNEgxNVY1SDE0ek0xNiw0SDE3VjVIMTZ6TTE3LDRIMThWNUgxN3pNMTgsNEgxOVY1SDE4ek0yMCw0SDIxVjVIMjB6TTIyLDRIMjNWNUgyMnpNMjMsNEgyNFY1SDIzek0yNCw0SDI1VjVIMjR6TTI2LDRIMjdWNUgyNnpNMiw1SDNWNkgyek00LDVINVY2SDR6TTUsNUg2VjZINXpNNiw1SDdWNkg2ek04LDVIOVY2SDh6TTEwLDVIMTFWNkgxMHpNMTIsNUgxM1Y2SDEyek0xNSw1SDE2VjZIMTV6TTE2LDVIMTdWNkgxNnpNMTcsNUgxOFY2SDE3ek0yMCw1SDIxVjZIMjB6TTIyLDVIMjNWNkgyMnpNMjMsNUgyNFY2SDIzek0yNCw1SDI1VjZIMjR6TTI2LDVIMjdWNkgyNnpNMiw2SDNWN0gyek00LDZINVY3SDR6TTUsNkg2VjdINXpNNiw2SDdWN0g2ek04LDZIOVY3SDh6TTEwLDZIMTFWN0gxMHpNMTcsNkgxOFY3SDE3ek0xOCw2SDE5VjdIMTh6TTIwLDZIMjFWN0gyMHpNMjIsNkgyM1Y3SDIyek0yMyw2SDI0VjdIMjN6TTI0LDZIMjVWN0gyNHpNMjYsNkgyN1Y3SDI2ek0yLDdIM1Y4SDJ6TTgsN0g5VjhIOHpNMTAsN0gxMVY4SDEwek0xMiw3SDEzVjhIMTJ6TTEzLDdIMTRWOEgxM3pNMTQsN0gxNVY4SDE0ek0xNSw3SDE2VjhIMTV6TTE2LDdIMTdWOEgxNnpNMTgsN0gxOVY4SDE4ek0yMCw3SDIxVjhIMjB6TTI2LDdIMjdWOEgyNnpNMiw4SDNWOUgyek0zLDhINFY5SDN6TTQsOEg1VjlINHpNNSw4SDZWOUg1ek02LDhIN1Y5SDZ6TTcsOEg4VjlIN3pNOCw4SDlWOUg4ek0xMCw4SDExVjlIMTB6TTEyLDhIMTNWOUgxMnpNMTQsOEgxNVY5SDE0ek0xNiw4SDE3VjlIMTZ6TTE4LDhIMTlWOUgxOHpNMjAsOEgyMVY5SDIwek0yMSw4SDIyVjlIMjF6TTIyLDhIMjNWOUgyMnpNMjMsOEgyNFY5SDIzek0yNCw4SDI1VjlIMjR6TTI1LDhIMjZWOUgyNXpNMjYsOEgyN1Y5SDI2ek0xMCw5SDExVjEwSDEwek0xMSw5SDEyVjEwSDExek0xMiw5SDEzVjEwSDEyek0xNCw5SDE1VjEwSDE0ek0xNiw5SDE3VjEwSDE2ek0xNyw5SDE4VjEwSDE3ek0xOCw5SDE5VjEwSDE4ek0yLDEwSDNWMTFIMnpNNiwxMEg3VjExSDZ6TTgsMTBIOVYxMUg4ek05LDEwSDEwVjExSDl6TTEwLDEwSDExVjExSDEwek0xMiwxMEgxM1YxMUgxMnpNMTUsMTBIMTZWMTFIMTV6TTE2LDEwSDE3VjExSDE2ek0xOSwxMEgyMFYxMUgxOXpNMjAsMTBIMjFWMTFIMjB6TTIxLDEwSDIyVjExSDIxek0yMiwxMEgyM1YxMUgyMnpNMjMsMTBIMjRWMTFIMjN6TTI2LDEwSDI3VjExSDI2ek01LDExSDZWMTJINXpNOSwxMUgxMFYxMkg5ek0xMCwxMUgxMVYxMkgxMHpNMTEsMTFIMTJWMTJIMTF6TTE2LDExSDE3VjEySDE2ek0xNywxMUgxOFYxMkgxN3pNMTgsMTFIMTlWMTJIMTh6TTE5LDExSDIwVjEySDE5ek0yMSwxMUgyMlYxMkgyMXpNMjIsMTFIMjNWMTJIMjJ6TTIzLDExSDI0VjEySDIzek0yLDEySDNWMTNIMnpNMywxMkg0VjEzSDN6TTQsMTJINVYxM0g0ek01LDEySDZWMTNINXpNNiwxMkg3VjEzSDZ6TTcsMTJIOFYxM0g3ek04LDEySDlWMTNIOHpNMTAsMTJIMTFWMTNIMTB6TTEyLDEySDEzVjEzSDEyek0xMywxMkgxNFYxM0gxM3pNMTUsMTJIMTZWMTNIMTV6TTE2LDEySDE3VjEzSDE2ek0xNywxMkgxOFYxM0gxN3pNMTgsMTJIMTlWMTNIMTh6TTIxLDEySDIyVjEzSDIxek0yMiwxMkgyM1YxM0gyMnpNMjQsMTJIMjVWMTNIMjR6TTMsMTNINFYxNEgzek00LDEzSDVWMTRINHpNNSwxM0g2VjE0SDV6TTcsMTNIOFYxNEg3ek0xMSwxM0gxMlYxNEgxMXpNMTIsMTNIMTNWMTRIMTJ6TTEzLDEzSDE0VjE0SDEzek0xNCwxM0gxNVYxNEgxNHpNMTUsMTNIMTZWMTRIMTV6TTE3LDEzSDE4VjE0SDE3ek0yMCwxM0gyMVYxNEgyMHpNMjQsMTNIMjVWMTRIMjR6TTI1LDEzSDI2VjE0SDI1ek0yNiwxM0gyN1YxNEgyNnpNMiwxNEgzVjE1SDJ6TTMsMTRINFYxNUgzek00LDE0SDVWMTVINHpNNSwxNEg2VjE1SDV6TTgsMTRIOVYxNUg4ek0xMiwxNEgxM1YxNUgxMnpNMTMsMTRIMTRWMTVIMTN6TTE0LDE0SDE1VjE1SDE0ek0xNSwxNEgxNlYxNUgxNXpNMTgsMTRIMTlWMTVIMTh6TTE5LDE0SDIwVjE1SDE5ek0yMCwxNEgyMVYxNUgyMHpNMjQsMTRIMjVWMTVIMjR6TTI2LDE0SDI3VjE1SDI2ek0yLDE1SDNWMTZIMnpNNSwxNUg2VjE2SDV6TTYsMTVIN1YxNkg2ek05LDE1SDEwVjE2SDl6TTEyLDE1SDEzVjE2SDEyek0xNSwxNUgxNlYxNkgxNXpNMTYsMTVIMTdWMTZIMTZ6TTE3LDE1SDE4VjE2SDE3ek0xOCwxNUgxOVYxNkgxOHpNMjAsMTVIMjFWMTZIMjB6TTIxLDE1SDIyVjE2SDIxek0yMiwxNUgyM1YxNkgyMnpNMjMsMTVIMjRWMTZIMjN6TTI1LDE1SDI2VjE2SDI1ek00LDE2SDVWMTdINHpNNSwxNkg2VjE3SDV6TTcsMTZIOFYxN0g3ek04LDE2SDlWMTdIOHpNMTAsMTZIMTFWMTdIMTB6TTE3LDE2SDE4VjE3SDE3ek0xOSwxNkgyMFYxN0gxOXpNMjMsMTZIMjRWMTdIMjN6TTQsMTdINVYxOEg0ek01LDE3SDZWMThINXpNNiwxN0g3VjE4SDZ6TTksMTdIMTBWMThIOXpNMTIsMTdIMTNWMThIMTJ6TTE0LDE3SDE1VjE4SDE0ek0xNiwxN0gxN1YxOEgxNnpNMTgsMTdIMTlWMThIMTh6TTE5LDE3SDIwVjE4SDE5ek0yMiwxN0gyM1YxOEgyMnpNMjQsMTdIMjVWMThIMjR6TTIsMThIM1YxOUgyek0zLDE4SDRWMTlIM3pNNCwxOEg1VjE5SDR6TTUsMThINlYxOUg1ek04LDE4SDlWMTlIOHpNOSwxOEgxMFYxOUg5ek0xMCwxOEgxMVYxOUgxMHpNMTEsMThIMTJWMTlIMTF6TTEzLDE4SDE0VjE5SDEzek0xNSwxOEgxNlYxOUgxNXpNMTYsMThIMTdWMTlIMTZ6TTE4LDE4SDE5VjE5SDE4ek0xOSwxOEgyMFYxOUgxOXpNMjAsMThIMjFWMTlIMjB6TTIxLDE4SDIyVjE5SDIxek0yMiwxOEgyM1YxOUgyMnpNMjQsMThIMjVWMTlIMjR6TTI1LDE4SDI2VjE5SDI1ek0xMCwxOUgxMVYyMEgxMHpNMTEsMTlIMTJWMjBIMTF6TTE0LDE5SDE1VjIwSDE0ek0xNywxOUgxOFYyMEgxN3pNMTgsMTlIMTlWMjBIMTh6TTIyLDE5SDIzVjIwSDIyek0yLDIwSDNWMjFIMnpNMywyMEg0VjIxSDN6TTQsMjBINVYyMUg0ek01LDIwSDZWMjFINXpNNiwyMEg3VjIxSDZ6TTcsMjBIOFYyMUg3ek04LDIwSDlWMjFIOHpNMTAsMjBIMTFWMjFIMTB6TTExLDIwSDEyVjIxSDExek0xMywyMEgxNFYyMUgxM3pNMTQsMjBIMTVWMjFIMTR6TTE1LDIwSDE2VjIxSDE1ek0xNiwyMEgxN1YyMUgxNnpNMTgsMjBIMTlWMjFIMTh6TTIwLDIwSDIxVjIxSDIwek0yMiwyMEgyM1YyMUgyMnpNMjQsMjBIMjVWMjFIMjR6TTIsMjFIM1YyMkgyek04LDIxSDlWMjJIOHpNMTIsMjFIMTNWMjJIMTJ6TTEzLDIxSDE0VjIySDEzek0xNSwyMUgxNlYyMkgxNXpNMTgsMjFIMTlWMjJIMTh6TTIyLDIxSDIzVjIySDIyek0yNCwyMUgyNVYyMkgyNHpNMjYsMjFIMjdWMjJIMjZ6TTIsMjJIM1YyM0gyek00LDIySDVWMjNINHpNNSwyMkg2VjIzSDV6TTYsMjJIN1YyM0g2ek04LDIySDlWMjNIOHpNMTAsMjJIMTFWMjNIMTB6TTExLDIySDEyVjIzSDExek0xMiwyMkgxM1YyM0gxMnpNMTQsMjJIMTVWMjNIMTR6TTE1LDIySDE2VjIzSDE1ek0xOCwyMkgxOVYyM0gxOHpNMTksMjJIMjBWMjNIMTl6TTIwLDIySDIxVjIzSDIwek0yMSwyMkgyMlYyM0gyMXpNMjIsMjJIMjNWMjNIMjJ6TTI0LDIySDI1VjIzSDI0ek0yNiwyMkgyN1YyM0gyNnpNMiwyM0gzVjI0SDJ6TTQsMjNINVYyNEg0ek01LDIzSDZWMjRINXpNNiwyM0g3VjI0SDZ6TTgsMjNIOVYyNEg4ek0xMSwyM0gxMlYyNEgxMXpNMTIsMjNIMTNWMjRIMTJ6TTE1LDIzSDE2VjI0SDE1ek0xNiwyM0gxN1YyNEgxNnpNMTgsMjNIMTlWMjRIMTh6TTE5LDIzSDIwVjI0SDE5ek0yMCwyM0gyMVYyNEgyMHpNMjUsMjNIMjZWMjRIMjV6TTI2LDIzSDI3VjI0SDI2ek0yLDI0SDNWMjVIMnpNNCwyNEg1VjI1SDR6TTUsMjRINlYyNUg1ek02LDI0SDdWMjVINnpNOCwyNEg5VjI1SDh6TTExLDI0SDEyVjI1SDExek0xOSwyNEgyMFYyNUgxOXpNMjAsMjRIMjFWMjVIMjB6TTI0LDI0SDI1VjI1SDI0ek0yNSwyNEgyNlYyNUgyNXpNMiwyNUgzVjI2SDJ6TTgsMjVIOVYyNkg4ek0xNCwyNUgxNVYyNkgxNHpNMTYsMjVIMTdWMjZIMTZ6TTE3LDI1SDE4VjI2SDE3ek0xOSwyNUgyMFYyNkgxOXpNMjAsMjVIMjFWMjZIMjB6TTI0LDI1SDI1VjI2SDI0ek0yNSwyNUgyNlYyNkgyNXpNMiwyNkgzVjI3SDJ6TTMsMjZINFYyN0gzek00LDI2SDVWMjdINHpNNSwyNkg2VjI3SDV6TTYsMjZIN1YyN0g2ek03LDI2SDhWMjdIN3pNOCwyNkg5VjI3SDh6TTEwLDI2SDExVjI3SDEwek0xMywyNkgxNFYyN0gxM3pNMTUsMjZIMTZWMjdIMTV6TTE2LDI2SDE3VjI3SDE2ek0xNywyNkgxOFYyN0gxN3pNMTksMjZIMjBWMjdIMTl6TTIwLDI2SDIxVjI3SDIwek0yMiwyNkgyM1YyN0gyMnpNMjMsMjZIMjRWMjdIMjN6TTI0LDI2SDI1VjI3SDI0ek0yNSwyNkgyNlYyN0gyNXpNMjYsMjZIMjdWMjdIMjZ6IiBpZD0icXItcGF0aCIgZmlsbD0iIzAwMDAwMCIgZmlsbC1vcGFjaXR5PSIxIiBmaWxsLXJ1bGU9Im5vbnplcm8iIHN0cm9rZT0ibm9uZSIvPjwvc3ZnPg==';
     const PRICES = { web: '2500', design: '2000', english: '1800' };
     /* ---- حالات التسجيل التلاتة ---- */
     const STATUS_LABELS = { new: 'جديد', review: 'قيد المراجعة', confirmed: 'تم التأكيد' };
@@ -1546,21 +1561,12 @@ function initSite(root) {
             if (real)
                 link.href = PAY_LINK;
         }
-        const handleRow = q('#pay-handle-row');
-        if (handleRow) {
-            handleRow.hidden = !real;
-            const h = q('#pay-handle');
-            if (h)
-                h.textContent = PAY_HANDLE;
-        }
-        const demoNote = q('#pay-demo-note');
-        if (demoNote)
-            demoNote.hidden = real;
-        const wa = q('#pay-wa');
-        if (wa) {
-            const text = 'السلام عليكم، عايز أدفع كورس ' + label + (price ? ' (' + price + ' جنيه)' : '') + '.';
-            wa.href = 'https://wa.me/201501765575?text=' + encodeURIComponent(text);
-        }
+        const h = q('#pay-handle');
+        if (h)
+            h.textContent = PAY_HANDLE;
+        const qrImg = q('#pay-qr');
+        if (qrImg && PAY_QR)
+            qrImg.src = PAY_QR;
         payPanel.hidden = false;
         payPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
@@ -1569,6 +1575,19 @@ function initSite(root) {
     });
     on(q('#pay-close'), 'click', (ev) => { ev.preventDefault(); if (payPanel)
         payPanel.hidden = true; });
+    on(q('#pay-copy'), 'click', (ev) => {
+        ev.preventDefault();
+        const btn = ev.currentTarget;
+        const done = () => { if (btn) {
+            const old = btn.textContent;
+            btn.textContent = 'اتنسخ';
+            window.setTimeout(() => { btn.textContent = old; }, 1500);
+        } };
+        if (navigator.clipboard && navigator.clipboard.writeText)
+            navigator.clipboard.writeText(PAY_HANDLE).then(done, done);
+        else
+            done();
+    });
     /* ---------- signed in already? show the account, not the form ---------- */
     const savedSession = readSession();
     if (savedSession)
