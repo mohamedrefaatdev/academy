@@ -323,7 +323,6 @@
 .site .notify-foot{margin-top:8px;font-size:12px;color:var(--muted)}
 .site .admin-table tr.is-new td{background:#fffaf0}
 .site .pill-new{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;background:var(--orange);color:#fff;font-size:11px;font-weight:800;vertical-align:middle}
-.site .pay-sent{margin-top:10px}
 .site .pay-status{margin-top:8px;font-size:13px;line-height:1.7;font-weight:700;color:#1a6b3c}
 .site .pay-status.is-error{color:#c03434}
 
@@ -386,6 +385,11 @@
 .site .coach h4{margin:0 0 2px;font-size:16px;font-weight:800;color:var(--navy)}
 .site .coach .coach-role{font-size:12.5px;font-weight:700;color:var(--orange-600);margin:0 0 8px}
 .site .coach p.coach-bio{font-size:13.5px;color:var(--muted);margin:0}
+.site .course-actions{display:flex;gap:8px;margin-top:12px}
+.site .course-actions .btn{flex:1 1 0;padding:0 12px;min-height:44px}
+.site .pay-panel{margin-top:22px;padding:18px;border:1px solid var(--orange-line);background:var(--orange-50);border-radius:var(--r-md);text-align:right}
+.site .pay-panel[hidden]{display:none}
+.site .pay-panel .btn-block{margin-top:10px}
 .site .pay-demo{margin-top:8px;font-size:12.5px;color:#a9580a;background:var(--orange-50);border:1px dashed var(--orange-line);border-radius:10px;padding:8px 10px}
 @media (min-width:760px){.site .coaches{grid-template-columns:repeat(3,1fr);gap:18px}}
 
@@ -490,7 +494,10 @@
               <div class="price"><dt>السعر</dt><dd>2500 جنيه</dd></div>
             </dl>
                         <p class="course-next">المجموعة الجاية: <b>الأحد 10 يناير 2027</b><span class="demo-tag">تاريخ تجريبي</span></p>
-            <button class="btn btn-primary btn-block" type="button" data-book="web">احجز مكانك</button>
+            <div class="course-actions">
+              <button class="btn btn-primary" type="button" data-book="web">احجز مكانك</button>
+              <button class="btn btn-ghost" type="button" data-pay="web">ادفع الكورس</button>
+            </div>
           </div>
         </article>
 
@@ -507,7 +514,10 @@
               <div class="price"><dt>السعر</dt><dd>2000 جنيه</dd></div>
             </dl>
                         <p class="course-next">المجموعة الجاية: <b>الأحد 17 يناير 2027</b><span class="demo-tag">تاريخ تجريبي</span></p>
-            <button class="btn btn-primary btn-block" type="button" data-book="design">احجز مكانك</button>
+            <div class="course-actions">
+              <button class="btn btn-primary" type="button" data-book="design">احجز مكانك</button>
+              <button class="btn btn-ghost" type="button" data-pay="design">ادفع الكورس</button>
+            </div>
           </div>
         </article>
 
@@ -524,11 +534,24 @@
               <div class="price"><dt>السعر</dt><dd>1800 جنيه</dd></div>
             </dl>
                         <p class="course-next">المجموعة الجاية: <b>الأحد 24 يناير 2027</b><span class="demo-tag">تاريخ تجريبي</span></p>
-            <button class="btn btn-primary btn-block" type="button" data-book="english">احجز مكانك</button>
+            <div class="course-actions">
+              <button class="btn btn-primary" type="button" data-book="english">احجز مكانك</button>
+              <button class="btn btn-ghost" type="button" data-pay="english">ادفع الكورس</button>
+            </div>
           </div>
         </article>
       </div>
       <p class="courses-note">الأسعار بالجنيه المصري لكل كورس.</p>
+
+      <div class="pay-panel" id="pay-panel" hidden aria-live="polite">
+        <h3 class="pay-head">دفع الكورس</h3>
+        <p class="pay-line"><span id="pay-course">الكورس</span><strong id="pay-amount"></strong></p>
+        <a class="btn btn-primary btn-block pay-btn" id="pay-link" href="#" target="_blank" rel="noopener" hidden>ادفع بـ InstaPay</a>
+        <p class="pay-handle" id="pay-handle-row" hidden>أو حوّل على <strong id="pay-handle" dir="ltr">demo@example.com</strong></p>
+        <p class="pay-note" id="pay-demo-note">الدفع مش مفعّل في الديمو. في النسخة الحقيقية بيتدفع هنا: InstaPay أو في المركز قبل بداية الكورس.</p>
+        <a class="btn btn-ghost btn-block" id="pay-wa" href="https://wa.me/201061513107" target="_blank" rel="noopener">كلّمنا على واتساب بخصوص الدفع</a>
+        <button class="btn btn-ghost btn-block" type="button" id="pay-close">اقفل</button>
+      </div>
     </div>
   </section>
 
@@ -718,13 +741,13 @@
       <div class="register">
         <div class="card-form reveal">
           <h3>نموذج التسجيل</h3>
-          <p class="form-note">سيب اسمك ورقمك، وهنكلمك نأكد معاك الموعد وتفاصيل الدفع.</p>
+          <p class="form-note">سيب اسمك ورقمك، وهنكلمك نأكد معاك الموعد. التسجيل مش دفع: الدفع بيتم لما تختار كورس وتقرر تدفع.</p>
 
           <form id="reg-form" novalidate>
             <div class="field" data-field="name">
               <label for="f-name">الاسم بالكامل <span class="req" aria-hidden="true">*</span></label>
               <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" placeholder="مثال: محمد أحمد علي" aria-describedby="e-name" required>
-              <p class="field-error" id="e-name">اكتب اسمك بالكامل، 3 حروف على الأقل.</p>
+              <p class="field-error" id="e-name">اكتب الاسم الأول واسم العيلة، حروف ومسافات بس (مثال: محمد أحمد).</p>
             </div>
             <div class="field" data-field="phone">
               <label for="f-phone">رقم الهاتف <span class="req" aria-hidden="true">*</span></label>
@@ -749,6 +772,7 @@
 
             <button class="btn btn-primary btn-block form-submit" type="submit" id="reg-submit">إرسال التسجيل</button>
             <p class="form-foot">بالضغط على «إرسال التسجيل» بياناتك بتتسجل عندنا للتواصل معاك بخصوص الكورس.</p>
+            <p class="form-foot">التحقق من البيانات بيتأكد من شكلها بس (اسم، بريد، رقم موبايل) — مش طريقة لمعرفة إن حد حقيقي أو لأ.</p>
             <p class="form-foot" id="form-status" role="status" aria-live="polite" style="color:#c03434;font-weight:700"></p>
           </form>
 
@@ -758,16 +782,6 @@
             <p id="success-msg">سجلنا طلبك، وهنكلمك لتأكيد الموعد.</p>
             <dl id="success-details"></dl>
             <p class="success-store" id="success-store"></p>
-            <div class="pay-block" id="pay-block">
-              <p class="pay-head">إتمام الحجز</p>
-              <p class="pay-line"><span id="pay-course">الكورس</span><strong id="pay-amount"></strong></p>
-              <a class="btn btn-primary btn-block pay-btn" id="pay-link" href="#" target="_blank" rel="noopener">ادفع بـ InstaPay</a>
-              <p class="pay-handle">أو حوّل على <strong id="pay-handle" dir="ltr">demo@example.com</strong></p>
-              <p class="pay-note" id="pay-note">الدفع لوحده مش بيثبت الحجز — بنأكد المكان أول ما نشوف التحويل.</p>
-              <p class="pay-demo">مدة مراجعة التحويل: خلال 24 ساعة.<span class="demo-tag">مدة تجريبية</span></p>
-              <button class="btn btn-ghost btn-block pay-sent" type="button" id="pay-sent">دفعت — راجعوا حجزي</button>
-              <p class="pay-status" id="pay-status" role="status" aria-live="polite"></p>
-            </div>
             <div class="success-actions">
               <a class="btn btn-primary" id="success-wa" href="https://wa.me/201061513107" target="_blank" rel="noopener">ابعتلنا على واتساب</a>
               <button class="btn btn-ghost" type="button" id="reg-again">تسجيل تاني</button>
@@ -1108,7 +1122,15 @@ function initSite(root) {
             v = '0' + v.slice(2);
         return v;
     };
-    const isName = (v) => { const n = v.trim().length; return n >= 3 && n <= 120 && /[A-Za-z\u0600-\u06FF]/.test(v); };
+    const NAME_RE = /^[A-Za-z\u0621-\u063A\u0641-\u064A]+(?: [A-Za-z\u0621-\u063A\u0641-\u064A]+)+$/;
+    const isName = (v) => {
+        const t = v.trim().replace(/\s+/g, ' ');
+        if (t.length < 5 || t.length > 80)
+            return false;
+        if (!NAME_RE.test(t))
+            return false;
+        return t.split(' ').every((w) => w.length >= 2 && w.length <= 20);
+    };
     const isPhone = (v) => /^01[0125]\d{8}$/.test(normalisePhone(v));
     const isEmail = (v) => { const e = v.trim(); return e.length <= 160 && /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(e); };
     const checks = [
@@ -1206,40 +1228,6 @@ function initSite(root) {
             list.unshift(record);
             writeRegs(list);
         }
-        /* ---- payment block: link, handle and price for the chosen course ---- */
-        const payBlock = q('#pay-block');
-        if (payBlock) {
-            if (PAY_LINK === '') {
-                payBlock.hidden = true;
-            }
-            else {
-                payBlock.hidden = false;
-                const payLink = q('#pay-link');
-                if (payLink)
-                    payLink.href = PAY_LINK;
-                const payHandle = q('#pay-handle');
-                if (payHandle)
-                    payHandle.textContent = PAY_HANDLE;
-                const payCourse = q('#pay-course');
-                if (payCourse)
-                    payCourse.textContent = courseShort;
-                const payAmount = q('#pay-amount');
-                if (payAmount)
-                    payAmount.textContent = PRICES[courseValue] ? PRICES[courseValue] + ' جنيه' : '';
-            }
-        }
-        currentRegId = newId;
-        const sentBtn = q('#pay-sent');
-        if (sentBtn) {
-            sentBtn.disabled = false;
-            sentBtn.hidden = false;
-            sentBtn.textContent = 'دفعت — راجعوا حجزي';
-        }
-        const payStatusEl = q('#pay-status');
-        if (payStatusEl) {
-            payStatusEl.textContent = '';
-            payStatusEl.classList.remove('is-error');
-        }
         const details = q('#success-details');
         if (details) {
             details.innerHTML = '';
@@ -1275,7 +1263,7 @@ function initSite(root) {
         const msg = q('#success-msg');
         const firstName = record.name.split(/\s+/)[0];
         if (msg)
-            msg.textContent = 'شكرًا يا ' + firstName + '، سجلنا طلبك في ' + courseShort + '. هنكلمك على ' + record.phone + ' لتأكيد الموعد وتفاصيل الدفع.';
+            msg.textContent = 'شكرًا يا ' + firstName + '، سجلنا طلبك في ' + courseShort + '. هنكلمك على ' + record.phone + ' لتأكيد الموعد.';
         const wa = q('#success-wa');
         if (wa) {
             const text = 'السلام عليكم، أنا ' + record.name + ' وسجلت في ' + courseShort + '.';
@@ -1348,76 +1336,6 @@ function initSite(root) {
         }
     });
     on(q('#reg-again'), 'click', () => showForm());
-    /* ---------- the customer says they paid: the row goes to review, nothing more ---------- */
-    const markPaid = () => {
-        const btn = q('#pay-sent');
-        const note = q('#pay-status');
-        const say = (text, bad) => {
-            if (!note)
-                return;
-            note.textContent = text;
-            note.classList.toggle('is-error', bad);
-        };
-        if (currentRegId === '') {
-            say('مش لاقيين رقم التسجيل. ابعتلنا على واتساب ونراجعه.', true);
-            return;
-        }
-        if (btn) {
-            btn.disabled = true;
-            btn.textContent = 'بنبعت…';
-        }
-        if (remote) {
-            void (async () => {
-                try {
-                    const res = await fetch(SB_URL + '/rest/v1/rpc/mark_paid', {
-                        method: 'POST',
-                        headers: sbHeaders(),
-                        body: JSON.stringify({ row_id: currentRegId }),
-                    });
-                    if (!res.ok)
-                        throw new Error('mark_paid ' + res.status);
-                    const changed = await res.json();
-                    if (changed === true) {
-                        say('طلبك بقى قيد المراجعة. المكان بيتأكد أول ما نشوف التحويل.', false);
-                        if (btn)
-                            btn.hidden = true;
-                    }
-                    else {
-                        say('التسجيل مش في حالة «جديد» بالفعل — لو دفعت قبل كده يبقى تحت المراجعة عندنا.', false);
-                        if (btn) {
-                            btn.disabled = false;
-                            btn.textContent = 'دفعت — راجعوا حجزي';
-                        }
-                    }
-                }
-                catch (err) {
-                    say('مقدرناش نسجل إنك دفعت دلوقتي. جرّب تاني، أو ابعتلنا على واتساب ونراجعها معاك.', true);
-                    if (btn) {
-                        btn.disabled = false;
-                        btn.textContent = 'دفعت — راجعوا حجزي';
-                    }
-                }
-            })();
-            return;
-        }
-        const list = readRegs();
-        const item = list.find((x) => x.id === currentRegId);
-        if (item && item.status === 'new') {
-            item.status = 'review';
-            writeRegs(list);
-            say('طلبك بقى قيد المراجعة. المكان بيتأكد أول ما نشوف التحويل.', false);
-            if (btn)
-                btn.hidden = true;
-        }
-        else {
-            say('التسجيل مش في حالة «جديد» بالفعل — لو دفعت قبل كده يبقى تحت المراجعة عندنا.', false);
-            if (btn) {
-                btn.disabled = false;
-                btn.textContent = 'دفعت — راجعوا حجزي';
-            }
-        }
-    };
-    on(q('#pay-sent'), 'click', (ev) => { ev.preventDefault(); markPaid(); });
     /* ---------- "احجز مكانك" pre-selects the course ---------- */
     qa('[data-book]').forEach((button) => {
         on(button, 'click', () => {
@@ -1436,6 +1354,47 @@ function initSite(root) {
                 courseSelect.focus({ preventScroll: true }); }, 420);
         });
     });
+    /* ---------- paying for a course, separate from signing up ---------- */
+    const payPanel = q('#pay-panel');
+    const openPay = (value) => {
+        if (!payPanel)
+            return;
+        const label = COURSES[value] || '';
+        const price = PRICES[value] || '';
+        const set = (sel, text) => { const el = q(sel); if (el)
+            el.textContent = text; };
+        set('#pay-course', label);
+        set('#pay-amount', price ? price + ' جنيه' : '');
+        const real = PAY_LINK !== '';
+        const link = q('#pay-link');
+        if (link) {
+            link.hidden = !real;
+            if (real)
+                link.href = PAY_LINK;
+        }
+        const handleRow = q('#pay-handle-row');
+        if (handleRow) {
+            handleRow.hidden = !real;
+            const h = q('#pay-handle');
+            if (h)
+                h.textContent = PAY_HANDLE;
+        }
+        const demoNote = q('#pay-demo-note');
+        if (demoNote)
+            demoNote.hidden = real;
+        const wa = q('#pay-wa');
+        if (wa) {
+            const text = 'السلام عليكم، عايز أدفع كورس ' + label + (price ? ' (' + price + ' جنيه)' : '') + '.';
+            wa.href = 'https://wa.me/201061513107?text=' + encodeURIComponent(text);
+        }
+        payPanel.hidden = false;
+        payPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    qa('[data-pay]').forEach((button) => {
+        on(button, 'click', () => openPay(button.getAttribute('data-pay') || ''));
+    });
+    on(q('#pay-close'), 'click', (ev) => { ev.preventDefault(); if (payPanel)
+        payPanel.hidden = true; });
     /* ---------- admin: saved registrations ---------- */
     const adminPanel = q('#admin-panel');
     const adminPass = q('#f-admin-pass');
