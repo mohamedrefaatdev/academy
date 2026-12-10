@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>(function(){try{var s=localStorage.getItem("mr-lang");if(!s){var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];var a=false;for(var i=0;i<n.length;i++){if(String(n[i]).toLowerCase().indexOf("ar")===0){a=true;break;}}s=a?"ar":"en";}window.MRT=function(a,b){try{return (window.MRLang&&window.MRLang.current&&window.MRLang.current()==="en")?b:a;}catch(e){return a;}};if(s==="en"){var h=document.documentElement;h.setAttribute("lang","en");h.setAttribute("dir","ltr");h.setAttribute("data-mr-pending","1");setTimeout(function(){h.removeAttribute("data-mr-pending");},1600);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أكاديمية كورسات — تدريب عملي على مهارات السوق</title>
 <meta name="description" content="أكاديمية كورسات: كورسات عملية في تطوير الويب وتصميم الجرافيك والمحادثة الإنجليزية، بمشروع نهائي وشهادة إتمام.">
@@ -412,7 +412,23 @@
 .site .reset-line span{display:block;margin-top:2px;font-size:11.5px;line-height:1.6;color:var(--muted)}
 .site .card-form.is-sent .demo-box{display:none}
 </style>
-</head>
+<style>html[data-mr-pending] body{visibility:hidden}
+.mr-lang-slot{display:inline-flex;align-items:center;flex:none}
+.mr-lang {
+  font: inherit; font-size: 13px; font-weight: 600; line-height: 1;
+  background: transparent; color: inherit;
+  border: 1px solid currentColor; border-radius: 999px;
+  padding: 7px 13px; cursor: pointer; opacity: .85;
+  min-width: 38px; text-align: center; flex: none;
+}
+.mr-lang:hover { opacity: 1; }
+.mr-lang--fixed { position: fixed; top: 12px; inset-inline-start: 12px; z-index: 9999;
+  background: #fff; color: #1a1a1a; border-color: rgba(0,0,0,.25); opacity: .95; }
+/* ltr-override */
+html[dir="ltr"] .site, html[dir="ltr"] .site *{direction:ltr}
+html[dir="ltr"] .site{text-align:left}
+html[dir="ltr"] .site .course-en{text-align:left}
+</style></head>
 <body>
 <div class="site" id="top" dir="rtl" lang="ar">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -440,7 +456,7 @@
       <a href="#register">التسجيل</a>
     </nav>
 
-    <div class="hdr-actions">
+    <div class="hdr-actions"><span class="mr-lang-slot" data-mr-lang-slot></span>
       <button class="btn btn-ghost btn-sm login-open" type="button" id="login-open">دخول</button>
       <a class="btn btn-primary btn-sm" id="signup-link" href="#register">سجّل الآن</a>
       <span class="hdr-user" id="hdr-user" hidden>أهلاً <strong id="hdr-user-name">—</strong></span>
@@ -2174,7 +2190,7 @@ function initSite(root) {
     on(adminSearch, 'input', () => renderAdmin());
     on(adminCourse, 'change', () => renderAdmin());
     const csvOf = (list) => {
-        const rows = [['الاسم', 'الهاتف', 'البريد', 'الكورس', 'التاريخ', 'الحالة']];
+        const rows = [[MRT('الاسم','Name'), MRT('الهاتف','Phone'), MRT('البريد','Email'), MRT('الكورس','Course'), MRT('التاريخ','Date'), MRT('الحالة','Status')]];
         list.forEach((r) => {
             rows.push([
                 String(r.name || ''),
@@ -2182,7 +2198,7 @@ function initSite(root) {
                 String(r.email || ''),
                 COURSES[r.course] || String(r.courseLabel || ''),
                 fmtDate(String(r.ts || '')),
-                STATUS_LABELS[r.status] || 'جديد',
+                MRT(STATUS_LABELS[r.status] || 'جديد', ({ new: 'New', review: 'In review', confirmed: 'Confirmed' })[r.status] || 'New'),
             ]);
         });
         return '\ufeff' + rows.map((row) => row.map((v) => '"' + v.replace(/"/g, '""') + '"').join(',')).join('\r\n');
@@ -2252,6 +2268,270 @@ function initSite(root) {
 }
 
 initSite(document.body);
+
+</script>
+<script>window.MR_DICT={"تخطَّ إلى المحتوى": "Skip to content", "أكاديمية كورسات": "Coursat Academy", "أكاديمية كورسات — الرئيسية": "Coursat Academy — home", "تدريب عملي على مهارات السوق": "Practical training in the skills the market wants", "الكورسات": "Courses", "لماذا نحن": "Why us", "عن الأكاديمية": "About the academy", "آراء المتدربين": "Reviews", "الأسئلة الشائعة": "FAQ", "التسجيل": "Register", "دخول": "Sign in", "سجّل الآن": "Sign up", "أهلاً": "Hello", "خروج": "Sign out", "كورسات عملية بمشروع نهائي": "Practical courses with a final project", "كورسات عملية": "Practical courses", "تخرّجك جاهز لسوق العمل": "so you finish ready for the job market", "في أكاديمية كورسات بتتعلم بالمشروع مش بالمحاضرة: كل كورس مبني على تطبيق عملي ومتابعة من مدرب متخصص. مجموعات صغيرة، ووقت كافي إنك تسأل وتشتغل بإيدك.": "At Coursat Academy you learn by building, not by sitting through lectures: every course is built on hands-on work with a specialist trainer following you. Small groups, and time enough to ask and to work with your own hands.", "اكتشف الكورسات": "See the courses", "3 كورسات عملية": "3 practical courses", "من 6 لـ 10 أسابيع": "6 to 10 weeks", "شهادة إتمام": "Completion certificate", "مشروع نهائي + شهادة": "Final project + certificate", "في نهاية كل كورس": "at the end of every course", "الكورسات المتاحة": "Available courses", "3 كورسات، كل واحدة بمشروع في الآخر": "3 courses, each with a project at the end", "المدة والسعر واضحين قبل ما تسجل، وبتحجز مكانك في خطوة واحدة. اختار الكورس اللي يناسبك واضغط «احجز مكانك».": "The length and the price are clear before you register, and you hold your place in one step. Pick the course that suits you and press \"Hold my place\".", "برمجة": "Programming", "تطوير الويب": "Web development", "HTML وCSS وJavaScript من الأساسيات لحد أول موقع كامل تنشره على النت.": "HTML, CSS and JavaScript, from the basics to your first complete site published online.", "المدة": "Length", "8 أسابيع": "8 weeks", "6 أسابيع": "6 weeks", "10 أسابيع": "10 weeks", "السعر": "Price", "2500 جنيه": "2,500 EGP", "2000 جنيه": "2,000 EGP", "1800 جنيه": "1,800 EGP", "جنيه": "EGP", "المجموعة الجاية:": "Next group:", "الأحد 10 يناير 2027": "Sunday 10 January 2027", "الأحد 17 يناير 2027": "Sunday 17 January 2027", "الأحد 24 يناير 2027": "Sunday 24 January 2027", "تاريخ تجريبي": "sample date", "احجز مكانك": "Hold my place", "ادفع الكورس": "Pay for the course", "تصميم": "Design", "تصميم الجرافيك": "Graphic design", "Photoshop وIllustrator وأساسيات التصميم البصري من الفكرة للتسليم.": "Photoshop and Illustrator, plus the basics of visual design from the idea to the hand-off.", "المحادثة الإنجليزية": "English conversation", "تطوير المحادثة والاستماع والثقة في اللغة من غير خوف من الغلط.": "Building speaking, listening and confidence in the language, without the fear of getting it wrong.", "4 حاجات بتفرق في التدريب": "Four things that make the difference", "بنعلّم المهارة اللي تفيدك في شغل": "We teach the skill that helps you in work", "بنشتغل على الحاجات اللي بتخلي المتدرب يخرج قادر يعمل شغل، مش بس فاهم نظري.": "We work on the things that leave the trainee able to do the job, not just to understand the theory.", "تدريب عملي بمشروعات": "Hands-on training, with projects", "كل جزء في الكورس بينتهي بتطبيق، والكورس كله بينتهي بمشروع كامل يتحط في شغلك.": "Every part of the course ends with an exercise, and the whole course ends with a complete project you can put in your work.", "مجموعات تدريب صغيرة": "Small training groups", "عدد محدود في كل مجموعة عشان المدرب يتابع كل واحد ويصحح شغله بنفسه.": "A limited number in each group, so the trainer follows each person and corrects their work themselves.", "مدربون متخصصون": "Specialist trainers", "مدربين شغالين في المجال، بيشرحوا من تجربة عملية مش من كتاب.": "Trainers working in the field, teaching from real practice, not from a book.", "مشروع نهائي تراجعه مع المدرب، وبعده شهادة إتمام.": "A final project you review with the trainer, and a completion certificate after it.", "لماذا تختارنا؟": "Why choose us?", "إزاي بندرب؟": "How we train", "طريقتنا في التدريب بسيطة: نبدأ من الأساسيات، نطبّق على طول، ونسلّم مشروع حقيقي في الآخر. وبعد الكورس بنفضل موجودين في مجموعة المتابعة للأسئلة والملاحظات، لأن التأهيل لسوق العمل مش بيخلص بآخر حصة.": "Our method is simple: start from the basics, apply straight away, and hand over a real project at the end. After the course we stay around in the follow-up group for questions and feedback, because preparing for the job market does not end with the last session.", "نبدأ من الصفر ونبني الأساس صح قبل أي أدوات.": "We start from zero and build the foundation properly before any tools.", "الأساسيات": "The basics", "التطبيق": "Practice", "تمرين أو مشروع صغير بعد كل جزء، بمراجعة من المدرب.": "An exercise or a small project after every part, reviewed by the trainer.", "التسليم": "Hand-over", "أكاديمية كورسات مكان للشباب والطلاب اللي عايزين يتعلموا حاجة تنفعهم فعليًا، مش معلومات تتحفظ وتتنسى. هدفنا إن كل متدرب يخلص الكورس وهو قادر يعمل شغل بنفسه، وده اللي بنقيس بيه نجاح أي كورس عندنا.": "Coursat Academy is a place for young people and students who want to learn something that actually helps them, not facts to memorise and forget. Our aim is that every trainee finishes the course able to do the work themselves, and that is how we measure the success of any course here.", "مين اللي بيدرّب؟": "Who teaches?", "المدربون": "Trainers", "مدرب تطوير الويب": "Web development trainer", "مدرب تصميم الجرافيك": "Graphic design trainer", "مدرب المحادثة الإنجليزية": "English conversation trainer", "نبذة قصيرة: شغل إيه وقد إيه خبرة — تتكتب هنا.": "Short bio: what they do and how much experience — written here.", "الأسماء والنبذات اللي تحت نماذج تجريبية للشكل بس، مش بيانات حقيقية — تتستبدل باسم كل مدرب ونبذة عنه قبل النشر.": "The names and bios below are samples for the layout only, not real details — each trainer's name and bio go here before publishing.", "نماذج تجريبية": "Sample content", "المتدربين بيقولوا إيه": "What trainees say", "3 مراجعات تجريبية للشكل والتصميم، وليست آراء حقيقية.": "3 sample reviews for layout and design, not real opinions.", "المراجعات دي نماذج توضيحية للشكل، مش آراء متدربين حقيقيين.": "These reviews are samples to show the layout, not real trainee opinions.", "أحمد سامي": "Ahmed Samy", "مريم عبد الله": "Mariam Abdallah", "نورهان مصطفى": "Nourhan Mostafa", "أول مرة أعمل موقع كامل لوحدي من غير ما أتوه. المدرب كان بيراجع الكود معايا سطر بسطر لحد ما اشتغل.": "The first time I built a complete site on my own without getting lost. The trainer went through the code with me line by line until it worked.", "الفرق عندي إن التصميم بقى ليه سبب. بقيت أفهم العميل عايز إيه قبل ما أفتح البرنامج.": "The difference for me is that design now has a reason. I understand what the client wants before I open the program.", "أكبر مكسب كان الثقة. بقيت أتكلم إنجليزي من غير ما أخاف أغلط، وده بان في شغلي.": "The biggest gain was confidence. I speak English now without being afraid of mistakes, and that shows in my work.", "أسئلة بتتكرر كتير": "Questions that come up often", "اضغط على السؤال تشوف الإجابة، واضغط تاني تقفلها.": "Press a question to see the answer, press it again to close it.", "الكورس محتاج خبرة سابقة؟": "Does the course need previous experience?", "لأ. الكورسات بتبدأ من الأساسيات، ولو عندك خبرة بسيطة المدرب بيحدد معاك نقطة البداية في أول حصة.": "No. The courses start from the basics, and if you have a little experience the trainer settles the starting point with you in the first session.", "إزاي أحجز مكاني؟": "How do I hold my place?", "املأ نموذج التسجيل اللي تحت، وهنكلمك على نفس الرقم لتأكيد الموعد وتفاصيل الدفع.": "Fill in the registration form below, and we will call you on the same number to confirm the date and the payment details.", "الدفع إزاي؟": "How do I pay?", "الدفع بـ إنستاباي على الحساب اللي ظاهر في خطوات الدفع، والحجز بيتأكد أول ما نشوف التحويل. في الديمو اللي هنا مفيش دفع حقيقي خالص: التسجيل بيتحفظ في متصفحك بس، ومفيش فلوس بتتحوّل لأي حد": "Payment is by InstaPay to the account shown in the payment steps, and the booking is confirmed as soon as we see the transfer. In this demo nothing is really paid: the registration is saved in your browser only, and no money goes to anyone", "الحصص إزاي بتتقدم؟": "How are the sessions run?", "الحصص بتتقدم في مجموعات صغيرة داخل المركز، ومواعيد كل مجموعة بتتحدد قبل بداية الكورس، وبتوصلك تفاصيلها على واتساب.": "Sessions run in small groups at the centre; each group's dates are set before the course starts, and the details reach you on WhatsApp.", "هل فيه شهادة بعد الكورس؟": "Is there a certificate after the course?", "أيوه، بتاخد شهادة إتمام بعد ما تسلّم المشروع النهائي وتستوفي حضور الكورس.": "Yes. You get a completion certificate after you hand in the final project and meet the attendance requirement.", "لو فوّتت حصة؟": "What if I miss a session?", "بتلاقي ملفات الحصة في مجموعة الكورس، وتقدر تتابع مع المدرب في الحصة اللي بعدها.": "The session files are in the course group, and you can catch up with the trainer in the next session.", "لو حصل ظرف ومنعني أكمل — فيه استرجاع؟": "If something stops me from continuing, is there a refund?", "دي مسودة سياسة استرجاع، مش نهائية ومش ملزمة لحد ما الأكاديمية تعتمدها. المقترح: استرجاع كامل لو الإلغاء قبل بداية الكورس بأسبوع، ونصف المبلغ لو الإلغاء قبل البداية بـ 48 ساعة، ومفيش استرجاع بعد أول حصة. لو عندك ظرف خاص كلمنا على واتساب ونتفق.": "This is a draft refund policy, not final and not binding until the academy approves it. The proposal: a full refund if you cancel a week before the course starts, half the amount if you cancel 48 hours before, and no refund after the first session. If you have a special situation, message us on WhatsApp and we will agree something.", "اقرأ قبل ما تستخدمها:": "Read this before you use it:", "وضع ديمو": "Demo mode", "التسجيلات بتتخزن على السيرفر، فبتظهر هنا من أي جهاز سجّل، مش على المتصفح ده. الدخول بكلمة سر واحدة للوحة، ودي بوابة بسيطة مش نظام حسابات كامل.": "Registrations are stored on the server, so they show here from whichever device registered, not from this browser. The panel opens with one password, and it is a simple gate, not a full account system.", "نسخة ديمو: لوحة الإدارة بتفتح من غير كلمة سر، والبيانات بتتقرأ من المتصفح ده بس.": "Demo build: the admin panel opens without a password, and the data is read from this browser only.", "مصدر البيانات: السيرفر": "Data source: the server", "مفيش تسجيلات محفوظة لحد الآن.": "No registrations saved yet.", "التسجيلات المحفوظة": "Saved registrations", "لوحة التسجيلات": "Registrations panel", "تصدير CSV": "Export CSV", "بحث": "Search", "اسم أو رقم موبايل": "Name or mobile number", "اسم المدرب": "Trainer name", "الاسم": "Name", "البريد": "Email", "رقم الهاتف": "Phone", "الكورس": "Course", "التاريخ": "Date", "الحالة": "Status", "حذف": "Delete", "نسخ": "Copy", "إغلاق": "Close", "اقفل": "Close", "رجوع": "Back", "نسخة CSV — لو التحميل اتحجب على المتصفح، انسخ النص من هنا": "CSV copy — if the browser blocked the download, copy the text from here", "جرّب من غير ما تكتب حاجة": "Or try it without typing anything", "ادخل بحساب ديمو": "Sign in with the demo account", "حساب ديمو جاهز: بيدخلك كمتدرّب مسجل في كورس تطوير الويب، وبياناته محفوظة في المتصفح ده بس.": "A demo account is ready: it signs you in as a trainee registered on the web development course, with its details saved in this browser only.", "امسح بيانات التجربة وابدأ من الأول": "Clear the demo data and start over", "بيمسح حسابك وأي بيانات محفوظة في المتصفح، والصفحة ترجع لحالتها الأولى.": "Clears your account and any data saved in the browser, and puts the page back to its first state.", "حسابك جاهز": "Your account is ready", "أهلاً بيك، إنت داخل بحسابك دلوقتي.": "Welcome, you are signed in now.", "كلمة السر": "Password", "كلمة سر الأدمن": "Admin password", "دخول المتدربين: نفس رقم الموبايل وكلمة السر اللي سجلت بيهم.": "Trainee sign-in: the same mobile number and password you registered with.", "دخول لوحة الإدارة": "Sign in to the admin panel", "عندي حساب — دخول": "I have an account — sign in", "أنا عميل جديد — سجل الآن": "I am new — sign up", "أنا أدمن": "I am an admin", "6 حروف أو أرقام على الأقل": "6 letters or numbers minimum", "اختار كلمة سر 6 حروف أو أرقام على الأقل، وهتستخدمها للدخول بعد كده.": "Choose a password of at least 6 letters or numbers; you will use it to sign in later.", "اختار الكورس اللي عايز تسجل فيه.": "Choose the course you want to register for.", "اختر الكورس": "Choose the course", "الاسم بالكامل": "Full name", "اكتب الاسم الأول واسم العيلة، حروف ومسافات بس (مثال: محمد أحمد).": "Write your first and last name, letters and spaces only (for example: Mohamed Ahmed).", "مثال: محمد أحمد علي": "e.g. Mohamed Ahmed Ali", "البريد الإلكتروني": "Email address", "اكتب بريد إلكتروني صحيح، مثال: name@example.com.": "Write a valid email address, for example: name@example.com.", "رقم الموبايل": "Mobile number", "اكتب رقم موبايل مصري صحيح، مثال: 01501765575.": "Write a valid Egyptian mobile number, for example: 01501765575.", "سيب بياناتك وهيتعمل لك حساب على طول، وتدخل بيه وتتصفح الكورسات. التسجيل مش دفع: الدفع بيتم لما تختار كورس وتقرر تدفع.": "Leave your details and an account is made for you straight away, so you can sign in and look through the courses. Registering is not paying: payment happens when you pick a course and decide to pay.", "سيب بياناتك وهنكلمك لتأكيد الموعد. كل الحقول مطلوبة، والبيانات بتتراجع قبل الإرسال.": "Leave your details and we will call you to confirm the date. All fields are required, and the details are checked before sending.", "إرسال التسجيل": "Send the registration", "بالضغط على «إرسال التسجيل» بياناتك بتتسجل عندنا للتواصل معاك بخصوص الكورس.": "By pressing \"Send the registration\" your details are recorded with us so we can contact you about the course.", "فيه 5 حقول محتاجة تصحيح قبل الإرسال.": "5 fields need fixing before sending.", "التحقق من البيانات بيتأكد من شكلها بس (اسم، بريد، رقم موبايل) — مش طريقة لمعرفة إن حد حقيقي أو لأ.": "The checking only confirms the shape of the data (name, email, mobile number) — it is not a way of knowing whether someone is real.", "احجز مكانك في الكورس": "Hold your place on the course", "كورس تطوير الويب": "Web development course", "كورس تصميم الجرافيك": "Graphic design course", "كورس المحادثة الإنجليزية": "English conversation course", "المحادثة الإنجليزية — 10 أسابيع — 1800 جنيه": "English conversation — 10 weeks — 1,800 EGP", "تصميم الجرافيك — 6 أسابيع — 2000 جنيه": "Graphic design — 6 weeks — 2,000 EGP", "تطوير الويب — 8 أسابيع — 2500 جنيه": "Web development — 8 weeks — 2,500 EGP", "كل الكورسات": "All courses", "شوف الكورسات": "See the courses", "ادفع بـ InstaPay": "Pay with InstaPay", "حوّل على حساب إنستاباي": "Transfer to the InstaPay account", "امسح الكود من تطبيق إنستاباي": "Scan the code in the InstaPay app", "كود QR لحساب إنستاباي mrefaat837@instapay": "QR code for the InstaPay account mrefaat837@instapay", "حوّل المبلغ بالظبط، واكتب اسم الكورس واسمك في خانة الملاحظات، وبعدها ابعتلنا صورة التحويل من «حسابي».": "Transfer the exact amount, put the course name and your name in the notes, then send us the transfer screenshot from \"My account\".", "موقع تجريبي — التحويل مش بيتأكد تلقائيًا.": "Sample site — the transfer is not confirmed automatically.", "موقع تعريفي توضيحي — البيانات والأسعار قابلة للتعديل.": "An illustrative site — the details and prices can be changed.", "مسودة تجريبية": "Sample draft", "تجريبي": "Sample", "الأسعار بالجنيه المصري لكل كورس.": "Prices are in Egyptian pounds per course.", "العدّاد ده محفوظ على المتصفح ده بس، ولو مسحت بيانات المتصفح بيبدأ من الأول.": "This counter is saved in this browser only, and if you clear the browser data it starts again from the beginning.", "بيانات التواصل": "Contact details", "العنوان": "Address", "دمياط الجديدة — المجاورة 28": "New Damietta — El Mogawara 28", "افتح في الخريطة": "Open in the map", "الهاتف": "Phone", "تليفون": "Phone", "الإيميل": "Email", "واتساب": "WhatsApp", "واتساب:": "WhatsApp:", "مواعيد الرد": "Reply times", "يوميًا من 10 صباحًا لـ 8 مساءً": "Every day from 10 am to 8 pm", "روابط سريعة": "Quick links", "أقسام الموقع": "Site sections", "لغات": "Languages", "تواصل معانا": "Talk to us", "تواصل معانا على واتساب": "Talk to us on WhatsApp", "لو عندك سؤال قبل ما تسجل، ابعتلنا على واتساب وهنرد عليك بكل التفاصيل.": "If you have a question before registering, message us on WhatsApp and we will reply with all the details.", "التسجيل والتواصل": "Registration and contact", "نموذج التسجيل": "Registration form", "© 2026 أكاديمية كورسات. جميع الحقوق محفوظة.": "© 2026 Coursat Academy. All rights reserved.", "فتح قائمة الأقسام": "Open the sections menu", "رسم توضيحي: لابتوب عليه محرر أكواد ونافذة متصفح": "Illustration: a laptop with a code editor and a browser window", "رسم توضيحي: تابلت رسم وقلم وعينات ألوان": "Illustration: a drawing tablet, a pen and colour swatches", "رسم توضيحي: فقاعات محادثة ومايك وسماعة": "Illustration: chat bubbles, a microphone and a headset", "رسم توضيحي: مكتب دراسة عليه لابتوب مفتوح ودفتر ومخططات، وقبعة تخرج": "Illustration: a desk with an open laptop, a notebook and charts, and a graduation cap", "شهادة إتمام الكورس": "Course completion certificate", "شهادة إتمام بعد تسليم المشروع النهائي واستيفاء حضور الكورس.": "A completion certificate after handing in the final project and meeting the attendance requirement.", "أ س": "AS", "م ع": "MA", "ن م": "NM", "دفع الكورس": "Pay for the course", "متدرّب": "Trainee", "متدرّب تجريبي": "Demo trainee", "جديد": "New", "قيد المراجعة": "In review", "تم التأكيد": "Confirmed", "أهلاً يا ": "Hello ", "، إنت داخل بحساب ديمو جاهز ومسجل في ": ", you are signed in with a demo account, registered in ", "، إنت داخل بحساب ديمو جاهز": ", you are signed in with a demo account", "، إنت داخل بحسابك ومسجل في ": ", you are signed in to your account, registered in ", "، إنت داخل بحسابك": ", you are signed in to your account", "، حسابك جاهز في ": ", your account is ready in ", ". تقدر تتصفح الكورسات من هنا، والدفع في أي وقت من كارت الكورس.": ". You can browse the courses from here and pay any time from the course card.", " ومسجل في ": ", registered in ", "ده حساب ديمو لتجربة الموقع بس، وبياناته محفوظة في المتصفح ده.": "This is a demo account for trying the site only, and its details are saved in this browser.", "السلام عليكم، أنا ": "Hello, I am ", " وسجلت في ": " and I registered in ", "فيه حقل واحد محتاج تصحيح قبل الإرسال.": "One field needs fixing before sending.", " حقول محتاجة تصحيح قبل الإرسال.": " fields need fixing before sending.", "فيه ": "", "دلوقتي": "Just now", "قبل يوم": "a day ago", "قبل ": "", " دقيقة": " minutes ago", " ساعة": " hours ago", " يوم": " days ago", "أول زيارة على المتصفح ده — عندك ": "First visit on this browser — you have ", "مفيش تسجيلات جديدة من آخر زيارة": "No new registrations since your last visit", "وصل ": "", " تسجيل جديد من آخر زيارة": " new registrations since your last visit", " من ": " of ", " تسجيل": " registrations", "حالة التسجيل لـ ": "Registration status for "};</script>
+<script>
+/* Shared Arabic/English layer for Mohamed's sites.
+   - Picks the language on first visit from the browser, remembers the visitor's
+     own choice in localStorage, and shows a switch in the header.
+   - Arabic text stays the source in the markup and in the app code; English
+     comes from window.MR_DICT (Arabic -> English). Text nodes, placeholders,
+     aria-labels, titles, image alts and WhatsApp prefilled messages are all
+     translated, including anything the app renders later. */
+(function () {
+  'use strict';
+  var KEY = 'mr-lang';
+  var DICT = {};
+  var keys = [];
+  function loadDict() {
+    DICT = window.MR_DICT || {};
+    keys = Object.keys(DICT).filter(function (k) { return k.length > 1; })
+      .sort(function (a, b) { return b.length - a.length; })
+      .map(function (k) {
+        var esc = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        /* Word boundaries only where the key itself starts or ends with an Arabic
+           letter, so phrases that begin after Arabic text or with punctuation
+           (\u060C, spaces) still match mid-sentence. */
+        var left = /^[\u0621-\u064A]/.test(k) ? '(?<![\u0621-\u064A0-9])' : '';
+        var right = /[\u0621-\u064A]$/.test(k) ? '(?![\u0621-\u064A])' : '';
+        var re;
+        try {
+          re = new RegExp(left + esc + right, 'g');
+        } catch (e) { re = null; }
+        return { k: k, v: DICT[k], re: re };
+      });
+  }
+  var html = document.documentElement;
+  var lang = 'ar';
+  var applying = false;
+  var origText = new WeakMap();
+  var origAttr = new WeakMap();
+  var dirNodes = [];
+
+  function hasArabic(s) { return /[\u0600-\u06FF]/.test(s); }
+
+  function translate(s) {
+    var core = s.trim();
+    if (!core) return s;
+    var lead = s.slice(0, s.indexOf(core));
+    var trail = s.slice(s.indexOf(core) + core.length);
+    if (Object.prototype.hasOwnProperty.call(DICT, core)) return lead + DICT[core] + trail;
+    var flat = core.replace(/\s+/g, ' ');
+    if (flat !== core && Object.prototype.hasOwnProperty.call(DICT, flat)) return lead + DICT[flat] + trail;
+    if (!hasArabic(core)) return s;
+    var out = core;
+    for (var i = 0; i < keys.length; i++) {
+      var e = keys[i];
+      if (out.indexOf(e.k) !== -1 && e.re) out = out.replace(e.re, e.v);
+    }
+    out = out.replace(/(\d{1,2}:\d{2})\s*ص/g, '$1 AM').replace(/(\d{1,2}:\d{2})\s*م/g, '$1 PM');
+    return lead + out + trail;
+  }
+
+  function nodeOk(n) {
+    var p = n.parentNode;
+    if (!p || p.nodeType !== 1) return false;
+    var tag = p.tagName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') return false;
+    if (p.closest && p.closest('[data-no-i18n]')) return false;
+    return true;
+  }
+
+  function textNode(n) {
+    var v = n.nodeValue;
+    if (!v || !hasArabic(v)) return;
+    if (!origText.has(n)) origText.set(n, v);
+    var out = translate(v);
+    if (out !== v) n.nodeValue = out;
+  }
+
+  var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+  function attrNode(el) {
+    var store = origAttr.get(el);
+    for (var i = 0; i < ATTRS.length; i++) {
+      var a = ATTRS[i];
+      var v = el.getAttribute(a);
+      if (v === null || !hasArabic(v)) continue;
+      if (!store) { store = {}; origAttr.set(el, store); }
+      if (store[a] === undefined) store[a] = v;
+      var tv = translate(v);
+      if (tv !== v) el.setAttribute(a, tv);
+    }
+    var href = el.getAttribute('href');
+    if (href && href.indexOf('wa.me') !== -1 && href.indexOf('text=') !== -1) {
+      var i2 = href.indexOf('text=');
+      var head = href.slice(0, i2 + 5);
+      var tail = href.slice(i2 + 5).split('&')[0];
+      var rest = href.slice(i2 + 5 + tail.length);
+      try {
+        var msg = decodeURIComponent(tail);
+        if (hasArabic(msg)) {
+          if (!store) { store = {}; origAttr.set(el, store); }
+          if (store.href === undefined) store.href = href;
+          var nh = head + encodeURIComponent(translate(msg)) + rest;
+          if (nh !== href) el.setAttribute('href', nh);
+        }
+      } catch (e) {}
+    }
+  }
+
+  function walk(root, fn) {
+    if (!root) return;
+    if (root.nodeType === 3) { if (nodeOk(root)) fn(root); return; }
+    if (root.nodeType !== 1) return;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, null);
+    var n = tw.nextNode();
+    while (n) {
+      if (n.nodeType === 3) { if (nodeOk(n)) textNode(n); }
+      else attrNode(n);
+      n = tw.nextNode();
+    }
+    if (root.nodeType === 1) attrNode(root);
+  }
+
+  function restore() {
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var n = tw.nextNode();
+    while (n) {
+      if (origText.has(n)) { n.nodeValue = origText.get(n); origText.delete(n); }
+      n = tw.nextNode();
+    }
+    var els = document.body.querySelectorAll('[placeholder],[title],[aria-label],[alt],a[href*="wa.me"]');
+    for (var i = 0; i < els.length; i++) {
+      var st = origAttr.get(els[i]);
+      if (!st) continue;
+      for (var k in st) {
+        if (k === 'href') els[i].setAttribute('href', st.href);
+        else els[i].setAttribute(k, st[k]);
+      }
+      origAttr.delete(els[i]);
+    }
+  }
+
+  function btn() { return document.getElementById('mr-lang-btn'); }
+
+  function paintBtn() {
+    var b = btn();
+    if (!b) return;
+    var ar = lang !== 'en';
+    var label = ar ? 'EN' : 'ع';
+    if (b.textContent !== label) b.textContent = label;
+    var al = ar ? 'English' : 'العربية';
+    if (b.getAttribute('aria-label') !== al) b.setAttribute('aria-label', al);
+    var bl = ar ? 'en' : 'ar';
+    if (b.getAttribute('lang') !== bl) b.setAttribute('lang', bl);
+    var tt = ar ? 'Switch to English' : 'التبديل إلى العربية';
+    if (b.title !== tt) b.title = tt;
+  }
+
+  function mount() {
+    var slot = document.querySelector('[data-mr-lang-slot]');
+    var b = btn();
+    if (!b) {
+      b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'mr-lang-btn';
+      b.className = 'mr-lang';
+      b.addEventListener('click', function () { apply(lang === 'ar' ? 'en' : 'ar', true); });
+    }
+    if (slot) {
+      if (b.parentNode !== slot) { slot.appendChild(b); b.classList.remove('mr-lang--fixed'); }
+    } else if (!b.parentNode) {
+      document.body.appendChild(b);
+      b.classList.add('mr-lang--fixed');
+    }
+    paintBtn();
+  }
+
+  function apply(next, fromUser) {
+    lang = next === 'en' ? 'en' : 'ar';
+    var ar = lang !== 'en';
+    applying = true;
+    if (!ar) {
+      html.setAttribute('lang', 'en');
+      html.setAttribute('dir', 'ltr');
+    } else {
+      html.setAttribute('lang', 'ar');
+      html.setAttribute('dir', 'rtl');
+    }
+    for (var i = 0; i < dirNodes.length; i++) dirNodes[i].setAttribute('dir', ar ? 'rtl' : 'ltr');
+    if (ar) {
+      restore();
+    } else {
+      walk(document.body);
+      var t = document.title;
+      if (t && hasArabic(t)) {
+        if (!window.MR_TITLE_AR) window.MR_TITLE_AR = t;
+        document.title = translate(t);
+      }
+    }
+    if (ar && window.MR_TITLE_AR) document.title = window.MR_TITLE_AR;
+    html.removeAttribute('data-mr-pending');
+    setTimeout(function () { applying = false; }, 0);
+    paintBtn();
+    if (fromUser) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
+    try {
+      document.dispatchEvent(new CustomEvent('mrlangchange', { detail: { lang: lang, en: !ar } }));
+    } catch (e) {}
+  }
+
+  function api() {
+    return {
+      current: function () { return lang; },
+      set: function (l) { apply(l, true); },
+      t: function (ar, en) { return lang === 'en' ? en : ar; },
+      refresh: function () { if (lang === 'en') { applying = true; walk(document.body); applying = false; } }
+    };
+  }
+
+  function start() {
+    loadDict();
+    var nodes = document.querySelectorAll('[dir="rtl"]');
+    for (var i = 0; i < nodes.length; i++) dirNodes.push(nodes[i]);
+    mount();
+    var obs = new MutationObserver(function (muts) {
+      if (applying || lang === 'ar') return;
+      applying = true;
+      for (var i = 0; i < muts.length; i++) {
+        var m = muts[i];
+        if (m.target && m.target.nodeType === 1 && m.target.closest && m.target.closest('#mr-lang-btn')) continue;
+        if (m.target && m.target.parentNode && m.target.parentNode.id === 'mr-lang-btn') continue;
+        if (m.type === 'characterData') { if (nodeOk(m.target)) textNode(m.target); }
+        else if (m.type === 'attributes') { if (m.target.nodeType === 1) attrNode(m.target); }
+        else {
+          for (var j = 0; j < m.addedNodes.length; j++) {
+            var a = m.addedNodes[j];
+            if (a.nodeType === 3) { if (nodeOk(a)) textNode(a); }
+            else if (a.nodeType === 1) walk(a);
+          }
+        }
+      }
+      applying = false;
+      mount();
+    });
+    obs.observe(document.body, {
+      subtree: true, childList: true, characterData: true,
+      attributes: true, attributeFilter: ['placeholder', 'title', 'aria-label', 'alt']
+    });
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    var q = '';
+    try { q = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {}
+    if (q === 'en' || q === 'ar') { apply(q, false); window.MRLang = api(); return; }
+    if (!saved) {
+      var nav = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+      var isAr = false;
+      for (var k = 0; k < nav.length; k++) { if (String(nav[k]).toLowerCase().indexOf('ar') === 0) { isAr = true; break; } }
+      saved = isAr ? 'ar' : 'en';
+    }
+    apply(saved, false);
+    window.MRLang = api();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
 
 </script>
 </body>
